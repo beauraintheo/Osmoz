@@ -66,3 +66,95 @@
     gap: 0.25rem;
   }
 }
+
+:where(html[data-theme^="osmoz-"]) {
+  font-family: var(--osmoz-font-sans);
+
+  & :where([role="presentation"][data-open], [role="presentation"][data-closed]) {
+    position: fixed;
+    inset: 0;
+    background: color-mix(
+      in oklch,
+      color-mix(in oklch, var(--background) 30%, black) 48%,
+      transparent
+    );
+    transition: opacity 200ms ease;
+  }
+
+  & :where([role="presentation"][data-starting-style], [role="presentation"][data-ending-style]) {
+    opacity: 0;
+  }
+
+  & :where([role="dialog"][data-swipe-direction]) {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    width: 17.5rem;
+    max-width: 100%;
+    padding: 0.75rem;
+    overflow-y: auto;
+    border-inline-end: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: 12px 0 32px -16px color-mix(in oklch, var(--foreground) 40%, transparent);
+    color: var(--card-foreground);
+    font-family: var(--osmoz-font-sans);
+    translate: var(--drawer-swipe-movement-x) 0;
+
+    outline: none;
+
+    & > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    & a {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    & a:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      & a:hover {
+        background: var(--muted);
+      }
+    }
+  }
+
+  &
+    :where(
+      [role="dialog"][data-swipe-direction][data-starting-style],
+      [role="dialog"][data-swipe-direction][data-ending-style]
+    ) {
+    translate: -100% 0;
+  }
+
+  & :where([role="dialog"][data-swipe-direction="right"]) {
+    inset-inline: auto 0;
+    border-inline-end: 0;
+    border-inline-start: 1px solid var(--border);
+    box-shadow: -12px 0 32px -16px color-mix(in oklch, var(--foreground) 40%, transparent);
+  }
+
+  &
+    :where(
+      [role="dialog"][data-swipe-direction="right"][data-starting-style],
+      [role="dialog"][data-swipe-direction="right"][data-ending-style]
+    ) {
+    translate: 100% 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & :where([role="dialog"][data-swipe-direction]:not([data-swiping])) {
+      transition: translate 240ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+  }
+}

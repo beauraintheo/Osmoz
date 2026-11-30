@@ -104,7 +104,7 @@ export const ThemeSurface = ({ children, section, variant }: ThemeSurfaceProps):
     };
 
     setTheme(docsTheme(tokens));
-    paintPreview(document.documentElement, tokens);
+    paintPreview({ ...tokens, theme: look.themeName(resolved) });
     addons.getChannel().emit(THEME_EVENT, event);
   }, [look, resolved, section, variant]);
 

@@ -7,14 +7,15 @@ export const PREVIEW_PAINT_STYLE = `html, .sb-preparing-story, .sb-preparing-doc
 interface PreviewPaint {
   background: string;
   colorScheme: "light" | "dark";
+  theme: string;
 }
 
-export const paintPreview = (
-  root: HTMLElement,
-  { background, colorScheme }: PreviewPaint,
-): void => {
+export const paintPreview = ({ background, colorScheme, theme }: PreviewPaint): void => {
+  const root = document.documentElement;
+
   root.style.setProperty(PREVIEW_BACKGROUND, background);
   root.style.setProperty("color-scheme", colorScheme);
+  root.dataset.theme = theme;
 };
 
 export const previewPaintScript = (): string =>

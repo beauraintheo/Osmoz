@@ -41,6 +41,8 @@
 
   --text-tile: 0.6875rem;
   --text-tile--line-height: 1rem;
+
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
@@ -50,6 +52,8 @@
   --color-axis-cross: var(--axis-cross);
   --color-code-keyword: var(--code-keyword);
   --color-code-value: var(--code-value);
+  --color-scrim: var(--scrim);
+  --color-sidebar: var(--sidebar);
 }
 
 :root,
@@ -62,6 +66,7 @@
   --ring: var(--primary);
   --osmoz-o: var(--primary);
   --primary-hue: 215;
+  --sidebar: color-mix(in oklch, var(--accent) 40%, var(--card));
 }
 
 :root,
@@ -86,6 +91,7 @@
   --axis-cross: oklch(0.58 0.15 355);
   --code-keyword: oklch(0.5 0.14 300);
   --code-value: oklch(0.48 0.1 175);
+  --scrim: oklch(0.24 0.035 285 / 0.32);
   --osmoz-cloud: oklch(0.577 0.146 297.3);
 }
 
@@ -110,5 +116,6 @@
   --axis-cross: oklch(0.78 0.13 355);
   --code-keyword: oklch(0.78 0.12 305);
   --code-value: oklch(0.82 0.1 170);
+  --scrim: oklch(0.08 0.03 275 / 0.72);
   --osmoz-cloud: oklch(0.704 0.164 287.8);
 }

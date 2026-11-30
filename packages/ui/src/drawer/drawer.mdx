@@ -1,0 +1,125 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+
+import * as DrawerStories from "./drawer.stories";
+
+<Meta of={DrawerStories} />
+
+# Drawer
+
+Base UI's [Drawer](https://base-ui.com/react/components/drawer), a modal panel
+that slides from an edge of the screen. While it is open, the page behind it is
+inert: the focus stays in the panel until Escape, a press on the backdrop or a
+swipe towards its edge closes it, then returns to where it was.
+
+<Canvas of={DrawerStories.Default} />
+
+## Usage
+
+<Guidelines>
+  <Guideline when="To show the navigation on a narrow screen.">
+    The panel takes the place of a sidebar that has no room next to the page.
+  </Guideline>
+  <Guideline when="To show content that needs the page out of the way until it is closed.">
+    The page behind stays visible but cannot be reached.
+  </Guideline>
+</Guidelines>
+
+## Examples
+
+### Right side
+
+`side="right"` places the panel against the right edge. A swipe towards that
+edge dismisses it.
+
+<Canvas of={DrawerStories.RightSide} />
+
+### Focuses the current page
+
+Opened with the keyboard, the drawer focuses the link of the panel that has
+`aria-current="page"`, so the keyboard starts where the visitor is, or its
+first link or button without one. Opened with a pointer, the panel itself
+takes the focus, so no focus outline appears on a link the visitor did not
+reach with the keyboard.
+
+<Canvas of={DrawerStories.FocusesTheCurrentPage} />
+
+## Edge cases
+
+### Focuses the first link without a current page
+
+Opened with the keyboard while no link of the panel has
+`aria-current="page"`, the drawer focuses its first link.
+
+<Canvas of={DrawerStories.FocusesTheFirstLinkWithoutCurrentPage} />
+
+### Traps the focus
+
+The focus enters the panel when it opens, so a screen reader reads its
+`label`. Tab and Shift+Tab then cycle through its content and never reach the
+page behind.
+
+<Canvas of={DrawerStories.TrapsTheFocus} />
+
+### Closes from the backdrop
+
+A press on the backdrop calls `onOpenChange(false)`, like Escape.
+
+<Canvas of={DrawerStories.ClosesFromTheBackdrop} />
+
+## Keyboard
+
+<Keyboard>
+  <Key keys={["Tab", "Shift+Tab"]}>Moves the focus through the panel, never out of it.</Key>
+  <Key keys={["Escape"]}>Closes the drawer and returns the focus to where it was.</Key>
+</Keyboard>
+
+## Accessibility
+
+- The panel has the `dialog` role, named by the required `label`, since it
+  shows no title of its own.
+- Everything outside the panel is inert while it is open.
+- The panel itself takes the focus only when a pointer opens it. It is a
+  container, not a control, so an app may show no outline on it: its links and
+  buttons keep theirs, and a keyboard opening always lands on one of them.
+- The `trigger` says whether the drawer is open (`aria-expanded`) and which
+  panel it opens (`aria-controls`), and gets the focus back when it closes.
+- The app owns the state: it updates `open` from `onOpenChange`, and closes
+  the drawer itself when a link inside it navigates, since the page changes
+  behind a drawer that stays open otherwise.
+
+## API
+
+### Props
+
+Base UI's Root, Trigger, Portal, Backdrop, Viewport, Popup and Content behind
+one component. It keeps `open`, `onOpenChange` and `swipeDirection` as `side`,
+requires `label` and the app's `trigger`, focuses the current page's link on
+a keyboard opening, and takes the app's classes for the panel and the backdrop:
+
+<Controls of={DrawerStories.Default} />
+
+### Attributes
+
+The drawer renders in a portal, outside the example, so its attributes are
+listed here:
+
+- The panel: `role="dialog"`, `aria-label`, `data-swipe-direction` (`left` or
+  `right`), `data-open` or `data-closed`, `data-starting-style` and
+  `data-ending-style` during its transitions, `data-swiping` while a finger
+  drags it.
+- The trigger: `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`.
+- The backdrop: `role="presentation"`, `data-open` or `data-closed`,
+  `data-starting-style` and `data-ending-style`.
+
+### Styling
+
+The component has no class. Each app styles it in its own
+`components/ui/drawer.tsx`: the panel through `className`, the backdrop
+through `backdropClassName`. See each app's section of this Storybook for its
+look.
+
+The panel enters and leaves from `data-starting-style` and
+`data-ending-style`, moved off-screen on the side `data-swipe-direction`
+names. While a finger drags it, Base UI sets `--drawer-swipe-movement-x` on
+the panel: its transform reads that variable, and `data-swiping` turns its
+transition off so the panel follows the finger.

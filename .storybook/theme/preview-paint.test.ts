@@ -21,6 +21,7 @@ const runScript = (): void => {
 const clearPaint = (): void => {
   root.style.removeProperty(PREVIEW_BACKGROUND);
   root.style.removeProperty("color-scheme");
+  root.toggleAttribute("data-theme", false);
   localStorage.removeItem(THEME_EVENT_KEY);
 };
 
@@ -28,10 +29,24 @@ describe("paintPreview", () => {
   afterEach(clearPaint);
 
   it("gives the page the theme's background and color scheme", () => {
-    paintPreview(root, { background: "#101828", colorScheme: "dark" });
+    paintPreview({
+      background: "#101828",
+      colorScheme: "dark",
+      theme: "dark",
+    });
 
     expect(root.style.getPropertyValue(PREVIEW_BACKGROUND)).toBe("#101828");
     expect(getComputedStyle(root).colorScheme).toBe("dark");
+  });
+
+  it("names the theme on the page, for the content rendered in a portal", () => {
+    paintPreview({
+      background: "#101828",
+      colorScheme: "dark",
+      theme: "osmoz-dark",
+    });
+
+    expect(root.dataset.theme).toBe("osmoz-dark");
   });
 });
 
